@@ -51,18 +51,15 @@ data class MediaItem(
         get() = !isVideo && (
             mimeType.contains("raw", ignoreCase = true) ||
             mimeType == "image/x-adobe-dng" ||
-            name.endsWith(".dng", ignoreCase = true) ||
-            name.endsWith(".cr2", ignoreCase = true) ||
-            name.endsWith(".cr3", ignoreCase = true) ||
-            name.endsWith(".nef", ignoreCase = true) ||
-            name.endsWith(".nrw", ignoreCase = true) ||
-            name.endsWith(".arw", ignoreCase = true) ||
-            name.endsWith(".orf", ignoreCase = true) ||
-            name.endsWith(".rw2", ignoreCase = true) ||
-            name.endsWith(".pef", ignoreCase = true) ||
-            name.endsWith(".srw", ignoreCase = true) ||
-            name.endsWith(".raf", ignoreCase = true)
+            RAW_EXTENSIONS.any { name.endsWith(it, ignoreCase = true) }
         )
+
+    companion object {
+        private val RAW_EXTENSIONS = listOf(
+            ".dng", ".cr2", ".cr3", ".nef", ".nrw", ".arw",
+            ".orf", ".rw2", ".pef", ".srw", ".raf"
+        )
+    }
 
     val isPanorama: Boolean
         get() = !isVideo && width >= 2400 && height > 0 && (
